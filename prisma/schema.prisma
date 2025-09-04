@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  email     String   @unique
+  username  String   @unique
+  password  String
+  role      Role     @default(USER)
+}
+
+model Genre {
+  id     Int     @id @default(autoincrement())
+  slug   String  @unique
+  name   String
+  movies Movie[]
+}
+
+model Movie {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  title       String
+  overview    String
+  posterUrl   String
+  releaseDate DateTime
+  imdbRating  Float
+  isSeries    Boolean  @default(false)
+  popular     Boolean  @default(false)
+
+  trailerKey  String?
+  downloadUrl String?
+
+  genres Genre[] 
+}
